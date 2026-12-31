@@ -24,12 +24,8 @@ microwires E0-E4 (E5 excluded because of noise). From this the authors made thre
   subtracting a sine per trial. Channel type SEEG (microwire LFP).
 - **MUA**: multi-unit envelope. 500 Hz-5 kHz band-pass, rectified, down-sampled to 930 Hz, low-pass < 200 Hz. Channel type MISC.
 - **MUAT**: thresholded MUA (MUAt). Channel type MISC.
-The OSF document says MUA and MUAT are not normalised or baseline-corrected; in CURVET.mat (`curvetracing`), however, MUA is
-baseline-subtracted (pre-stimulus mean ~0 per trial, 44% of samples negative). Units, from the paper's S1 Fig: LFP and MUA in
-µV (scale bars of panels A and D; caption D: MUA "has units of microvolts"); MUAT is the spike-density function in Hz (caption H:
-spike trains convolved with a Gaussian of integral one; 5641 of 6764 epochs integrate to a whole spike count, the other 1123 have
-spike density within 12 samples of an epoch edge, where the kernel is cut). The BrainVision header carries no unit, so MNE reads
-all channels as µV; MUAT values are spikes/s.
+The OSF document says MUA and MUAT are not normalised or baseline-corrected. Units are not stated anywhere, so channels.tsv says
+`n/a`. The BrainVision header carries no unit, so MNE reads the numbers as microvolts; for MUA and MUAT that is wrong.
 
 ## Experiments (one task per OSF file)
 Visual stimuli on a laptop LCD (60 Hz, 66 cm). Fixation within 2 deg near the top-left of the screen, else the trial was
@@ -92,3 +88,16 @@ from the DETS tables and the paper, header dates in sourcedata reduced to month/
 
 Funding (paper): NWO (OnderzoeksTalent 406-12-072; Brain and Cognition 433-09-208; ALW 823-02-010), EU FP7 (Marie-Curie
 PITN-GA-2011-290011; ERC advanced grants 339490 and 269853; HBP 604102), Neuroscience Campus Amsterdam proof-of-concept grant.
+
+## Units from the paper (version 1.0.3)
+
+This section corrects the text above; the text above is kept as published.
+
+The OSF document says MUA and MUAT are not normalised or baseline-corrected; in CURVET.mat (`curvetracing`), however, MUA is
+baseline-subtracted (pre-stimulus mean ~0 per trial, 44% of samples negative).
+
+channels.tsv now gives the units from the paper's S1 Fig: LFP and MUA in µV (scale bars of panels A and D; caption D: MUA "has
+units of microvolts"); MUAT is the spike-density function in Hz (caption H: spike trains convolved with a Gaussian of integral
+one; 5641 of 6764 epochs integrate to a whole spike count, the other 1123 have spike density within 12 samples of an epoch
+edge, where the kernel is cut). The BrainVision header carries no unit, so MNE reads all channels as µV; that is right for LFP
+and MUA, while MUAT values are spikes/s.
