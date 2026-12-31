@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Spiking activity (MUA) and LFP from two microwires in human V2/V3, one patient, stimulus-locked epochs of 7 visual experiments (Self et al. 2016; derivative)",
-  "description": "Stimulus-locked epochs of multi-unit activity (MUA) and local field potentials (LFP) recorded from two microwires in human early visual cortex (V2/V3) of a single epilepsy patient. The data cover seven visual experiments: receptive field mapping, orientation, spatial frequency, contrast and size tuning, contextual modulation, and curve tracing. This is a BIDS iEEG derivative repackaging of the OSF deposit accompanying Self et al. 2016.",
-  "methods_description": "Microwire recordings were made at 32.5 kHz with a NeuraLynx HS-9 head-stage and re-referenced to the average of other microwires. LFP (1-200 Hz), MUA envelope (500 Hz-5 kHz) and thresholded MUA were derived at about 930 Hz and epoched around stimulus onset. Visual stimuli were shown on an LCD with fixation enforced by eye tracking (EyeLink, 1000 Hz).",
+  "description": "Stimulus-locked epochs of multi-unit activity (MUA), thresholded MUA and local field potentials recorded from two microwires in left human V2/V3 of one epilepsy patient. The data cover seven visual experiments: receptive field mapping, orientation, spatial frequency, contrast and size tuning, contextual modulation, and curve tracing. It is a BIDS-iEEG derivative repackaging of the Self et al. 2016 OSF deposit, with epochs concatenated and events marking stimulus onset.",
+  "methods_description": "Microwire recordings were made at 32.5 kHz with a NeuraLynx HS-9 head-stage and re-referenced to the average of microwires E0-E4. LFP (1-200 Hz), MUA envelope (500 Hz-5 kHz, rectified, low-passed) and thresholded MUA were downsampled to about 930 Hz and epoched around stimulus onset. Visual stimuli were shown on an LCD monitor with fixation control, and eye position was tracked with an EyeLink.",
   "license": "CC-BY-4.0",
   "dataset_type": "derivative",
   "authors": {
@@ -30,20 +30,18 @@
       "term": "local field potential"
     },
     {
-      "term": "Visual Cortex",
+      "term": "human visual cortex"
+    },
+    {
+      "term": "attention"
+    },
+    {
+      "term": "microwire"
+    },
+    {
+      "term": "Epilepsy",
       "subject_scheme": "MeSH",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D014793"
-    },
-    {
-      "term": "Attention",
-      "subject_scheme": "MeSH",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D001288"
-    },
-    {
-      "term": "microwire recording"
-    },
-    {
-      "term": "curve tracing"
+      "value_uri": "http://id.nlm.nih.gov/mesh/D004827"
     }
   ],
   "related_identifiers": [
@@ -126,10 +124,10 @@
     ".json",
     ".mat",
     ".md",
+    ".py",
     ".tsv",
     ".vhdr",
-    ".vmrk",
-    ".yml"
+    ".vmrk"
   ],
-  "source_hash": "8dd0656ad9625df042986986b7d0c2ebf89e4681de1aaaff614b321bcac1892e"
+  "source_hash": "d52b3b0f170ddfc9c3b24cf7c6df1038225b0a1186fa7b76c83abef3d554e42a"
 }
